@@ -1,0 +1,26 @@
+# flow config for this sandbox. One image event opens one PR per manifest:
+# "reserve" carries the automerge label, "nolabel" does not.
+applications:
+  - image: registry.example.com/flow-test/app
+    source_owner: umiyosh
+    source_name: flow-automerge-sandbox
+    manifest_owner: umiyosh
+    manifest_name: flow-automerge-sandbox
+    manifest_base_branch: main
+    manifests:
+      - env: reserve
+        hide_source_release_desc: true
+        labels:
+          - automerge
+        files:
+          - overlays/reserve/deployment.yaml
+      - env: nolabel
+        hide_source_release_desc: true
+        files:
+          - overlays/nolabel/deployment.yaml
+
+git_author:
+  name: flow-sandbox
+  email: flow-sandbox@users.noreply.github.com
+
+default_branch: main

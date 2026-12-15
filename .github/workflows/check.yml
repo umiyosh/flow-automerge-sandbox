@@ -1,0 +1,12 @@
+# A required check that takes about a minute, so that a rollout PR is not mergeable
+# when flow opens it.
+name: check
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 60
