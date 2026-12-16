@@ -7,4 +7,4 @@ spec:
     spec:
       containers:
         - name: app
-          image: registry.example.com/flow-test/app:v1.1.12161741-r
+          image: registry.example.com/flow-test/app:v1.2.192229
